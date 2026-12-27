@@ -9,7 +9,11 @@ $items     = [];
 if ($id_raw !== '' && ctype_digit($id_raw)) {
     $id_transaksi = (int) $id_raw;
 
-    $stmt_h = mysqli_prepare($conn, "SELECT * FROM transaksi WHERE id_transaksi = ?");
+    $sql_h = "SELECT transaksi.*, pelanggan.nama_lengkap, pelanggan.np_hp, pelanggan.alamat
+             FROM transaksi 
+             INNER JOIN pelanggan ON transaksi.id_pelanggan = pelanggan.id_pelanggan 
+             WHERE transaksi.id_transaksi = ?";
+    $stmt_h = mysqli_prepare($conn, $sql_h);
     if ($stmt_h) {
         mysqli_stmt_bind_param($stmt_h, "i", $id_transaksi);
         mysqli_stmt_execute($stmt_h);
@@ -113,7 +117,7 @@ include 'includes/header.php';
         </div>
 
         <div class="no-print flex-between mt-4">
-            <?php if (isset($_SESSION['id_admin'])): ?>
+            <?php if (isset($_SESSION['id_user'])): ?>
                 <a href="laporan.php" class="btn btn-secondary">Kembali ke Riwayat Transaksi</a>
             <?php else: ?>
                 <a href="index.php" class="btn btn-secondary">Pesan Lagi</a>
