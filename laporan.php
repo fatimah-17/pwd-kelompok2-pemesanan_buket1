@@ -3,7 +3,9 @@ require_once 'koneksi.php';
 require_once 'includes/functions.php';
 cek_login();
 
-$sql    = "SELECT * FROM transaksi ORDER BY id_transaksi DESC";
+$sql    = "SELECT transaksi.*, pelanggan.nama_lengkap, pelanggan.no_hp,
+           FROM transaksi INNER JOIN pelanggan ON transaksi.id_pelanggan = pelanggan.id_pelanggan
+           ORDER BY transaksi.id_transaksi DESC";
 $result = mysqli_query($conn, $sql);
 
 include 'includes/header.php';
@@ -38,9 +40,7 @@ include 'includes/header.php';
                         <td><strong><?= rupiah($row['total_harga']); ?></strong></td>
                         <td>
                             <a href="detail_transaksi.php?id=<?= (int)$row['id_transaksi']; ?>" 
-                            class="btn btn-primary btn-sm">
-                                Detail Pesanan
-                            </a>
+                            class="btn btn-primary btn-sm">Detail Pesanan</a>
                         </td>
                     </tr>
                     <?php endwhile; ?>
