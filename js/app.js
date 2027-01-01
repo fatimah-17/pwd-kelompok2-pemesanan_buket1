@@ -30,7 +30,6 @@ function hitungTotalKatalog() {
 const formKatalog = document.getElementById("formKatalog");
 
 if (formKatalog) {
-    // Event click untuk semua tombol "+ Tambah"
     const tombolTambahList = document.querySelectorAll(".btn-tambah-item");
     tombolTambahList.forEach(function (tombol) {
         tombol.addEventListener("click", function () {
@@ -58,7 +57,6 @@ if (formKatalog) {
         });
     });
 
-    // Event click untuk tombol "Reset"
     const tombolReset = document.getElementById("btnResetPesanan");
     if (tombolReset) {
         tombolReset.addEventListener("click", function () {
@@ -77,7 +75,6 @@ if (formKatalog) {
         });
     }
 
-    // Validasi saat form katalog dikirim (tombol "Pesan")
     formKatalog.addEventListener("submit", function (event) {
         let totalItem = 0;
         const semuaInputQty = document.querySelectorAll(".input-qty");
